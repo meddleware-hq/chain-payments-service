@@ -15,6 +15,8 @@ pub const MAX_WEBHOOK_ATTEMPTS: i32 = 20;
 
 /// The client webhooks are sent with: no redirects (a merchant cannot bounce a delivery elsewhere), no proxy, short timeouts.
 pub fn webhook_client() -> anyhow::Result<reqwest::Client> {
+    // rustls 0.23.48 deprecates the ring provider (no hybrid post-quantum key exchange); ring stays for static musl builds without a C toolchain (FU-0283).
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     Ok(reqwest::Client::builder()
         // Merchants can recognise the service in their logs.

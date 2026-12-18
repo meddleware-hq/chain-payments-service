@@ -118,6 +118,8 @@ impl Prices {
         max_spread_bps: u128,
         cache_for: Duration,
     ) -> anyhow::Result<Self> {
+        // rustls 0.23.48 deprecates the ring provider (no hybrid post-quantum key exchange); ring stays for static musl builds without a C toolchain (FU-0283).
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         // The client is built once and shared by every source request.
         let client = reqwest::Client::builder()

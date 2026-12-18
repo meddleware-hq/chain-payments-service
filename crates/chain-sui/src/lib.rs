@@ -32,6 +32,8 @@ impl HttpTransport {
     /// Build the transport; `timeout` bounds every request.
     pub fn new(timeout: Duration) -> anyhow::Result<Self> {
         // Install the ring provider once; a second install is an error that is deliberately ignored.
+        // rustls 0.23.48 deprecates the ring provider (no hybrid post-quantum key exchange); ring stays for static musl builds without a C toolchain (FU-0283).
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         let client = reqwest::Client::builder()
             .user_agent(concat!("chain-payments/", env!("CARGO_PKG_VERSION")))
