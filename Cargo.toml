@@ -9,7 +9,7 @@ version = "0.0.9"
 edition = "2024"
 rust-version = "1.94"
 license = "0BSD"
-repository = "https://github.com/meddleware-org/chain-payments-service"
+repository = "https://github.com/meddleware-hq/chain-payments-service"
 publish = false
 
 # Exact pins, as in the rest of the fleet.

@@ -44,9 +44,9 @@ FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="Chain Payments: exact, quoted crypto payments for merchants (sessions, quotes, on-chain verification, webhooks)."
-ARG SOURCE_URL="https://github.com/meddleware-org/chain-payments-service"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/chain-payments-service#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/chain-payments-service"
+ARG SOURCE_URL="https://github.com/meddleware-hq/chain-payments-service"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/chain-payments-service#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/chain-payments-service"
 
 LABEL org.opencontainers.image.title="chain-payments-service" \
       org.opencontainers.image.description="${DESCRIPTION}" \
