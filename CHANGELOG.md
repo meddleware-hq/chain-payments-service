@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.0.10] - 2026-12-19
+
+### Changed
+
+- Published from the GitHub organisation `meddleware-hq`: the repository moved, so the release signature, provenance and registry namespace follow. No code change.
+
 ## [0.0.9] - 2026-12-11
 
 - Every API error is an RFC 9457 problem document (`application/problem+json`: `type` `about:blank`, `title`, `status`, `detail`); `error` stays as an extension member with the same message, so `@meddleware/chain-payments-client` and the checkout are unchanged (workspace decision D178).
