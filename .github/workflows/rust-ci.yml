@@ -44,7 +44,7 @@ jobs:
         env:
           VECTORS_COMMIT: e1d099d317ed143ab0f0230a35727ca6b9823df1
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/meddleware-org/chain-payments-sui/${VECTORS_COMMIT}/tests/vectors.json" -o /tmp/move-vectors.json
+          curl -fsSL "https://raw.githubusercontent.com/meddleware-hq/chain-payments-sui/${VECTORS_COMMIT}/tests/vectors.json" -o /tmp/move-vectors.json
           cmp /tmp/move-vectors.json fixtures/quote-vectors.json
       # Formatting is not negotiable in review: the check fails on any difference.
       - name: Format check

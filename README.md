@@ -4,7 +4,7 @@ A self-hosted payment provider for crypto: merchants create checkout sessions pr
 amount in a coin from their own wallet, and the merchant gets a signed webhook once the payment is final on-chain.
 
 - **Exact price, no escrow.** The service signs a short-lived quote (ed25519) for an exact coin amount; the
-  [`chain_payments`](https://github.com/meddleware-org/chain-payments-sui) Move package takes exactly that amount and
+  [`chain_payments`](https://github.com/meddleware-hq/chain-payments-sui) Move package takes exactly that amount and
   returns the change in the same transaction.
 - **Honest prices.** The quote uses the median of free public sources (Kraken, Coinbase, CoinGecko) and refuses to quote
   when they disagree; the price record is kept with every quote.
@@ -62,7 +62,7 @@ METHODS_FILE=methods.json QUOTE_KEY_FILE=quote.key WEBHOOK_KEY_FILE=webhook.key 
 chain-payments worker   # same environment; serves /metrics and /healthz on WORKER_LISTEN_ADDR (0.0.0.0:8081)
 ```
 
-Image: `quay.io/meddleware-org/chain-payments-service` (multi-arch, cosign-signed by this repository's
+Image: `quay.io/meddleware/chain-payments-service` (multi-arch, cosign-signed by this repository's
 `docker-publish.yml`, with SBOMs and provenance). Licence: [0BSD](LICENSE).
 
 ## Development

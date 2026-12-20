@@ -5,11 +5,11 @@ members = ["crates/core", "crates/chain-sui", "crates/store", "crates/service", 
 
 # Fields every crate inherits, so one edit bumps the version of all.
 [workspace.package]
-version = "0.0.9"
+version = "0.0.10"
 edition = "2024"
 rust-version = "1.94"
 license = "0BSD"
-repository = "https://github.com/meddleware-org/chain-payments-service"
+repository = "https://github.com/meddleware-hq/chain-payments-service"
 publish = false
 
 # Exact pins, as in the rest of the fleet.
