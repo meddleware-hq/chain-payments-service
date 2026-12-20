@@ -10,7 +10,7 @@
   AUDIT_TEMPLATE_OPS.md (2026-10-08, `scripts/e2e-testnet.sh` only)
   - **Added 2026-11-26 (Part B documentation pass):** AUDIT_TEMPLATE_DOCS.md (2026-11-20); AUDIT_TEMPLATE_RFC.md (2026-11-19), ●: HTTP, JSON, timestamps, ed25519 and the webhook signature; AUDIT_TEMPLATE_IOP.md (2026-11-19), ●: the session API and
     webhooks as the contract, the dependencies; AUDIT_TEMPLATE_PRIV.md (2026-11-20), ●: what the service stores about a payer and logs; AUDIT_TEMPLATE_CONF.md (2026-11-26), ●: the environment and the URLs it holds.
-**Deployment status:** *(Current, 2026-11-26: `v0.0.5` is released and pinned in `config/images.yaml` by digest `sha256:e952cda2…7933`; the text below is the 2026-11-17 state.)* Unreleased (no tag; `0.0.1` in `Cargo.toml`). The image `quay.io/meddleware-org/chain-payments-service`
+**Deployment status:** *(Current, 2026-11-26: `v0.0.5` is released and pinned in `config/images.yaml` by digest `sha256:e952cda2…7933`; the text below is the 2026-11-17 state.)* Unreleased (no tag; `0.0.1` in `Cargo.toml`). The image `quay.io/meddleware/chain-payments-service`
   was not yet published: `config/images.yaml` digest `""`, so nothing ran in the cluster. The deployment is prepared in
   `post-bootstrap/chain-payments/` and the database and keys are provisioned (SOPS, 2026-11-16). Testnet: verified end to end
   2026-11-16 against the throwaway TEST merchant (`scripts/e2e-testnet.sh`).
@@ -53,7 +53,7 @@
   `metadata` (Link in Bio: its own checkout id only).
 
 **Backups:** included in the shared tier's backup (platform); no restore drill of this database yet (pre-mainnet)
-**Images:** `quay.io/meddleware-org/chain-payments-service` (not yet pushed; F31)
+**Images:** `quay.io/meddleware/chain-payments-service` (not yet pushed; F31)
 **Base images:** `docker.io/library/rust:1-slim@sha256:4df2ae8c…` (build) · `gcr.io/distroless/cc-debian13:nonroot@sha256:cb87acc5…` (runtime)
 **Runtime user:** 65532 (distroless nonroot)   **Runtime FS:** read-only root; no writable mount
 **Deployed by:** `post-bootstrap/chain-payments/overlays/default` (tag `0.0.1` until the digest exists; F31)
