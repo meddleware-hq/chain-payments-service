@@ -59,8 +59,17 @@ chain-payments merchant set-webhook --id <merchant id> --webhook-url https://sho
 chain-payments merchant rotate-key --id <merchant id> --key-out shop-2.key
 METHODS_FILE=methods.json QUOTE_KEY_FILE=quote.key WEBHOOK_KEY_FILE=webhook.key SUI_GRPC_TESTNET=https://fullnode.testnet.sui.io:443 \
   ALLOWED_ORIGINS=https://shop.example DATABASE_URL='postgres://…?sslmode=verify-full&sslrootcert=ca.crt' chain-payments serve
-chain-payments worker   # same environment; serves /metrics and /healthz on WORKER_LISTEN_ADDR (0.0.0.0:8081)
+chain-payments worker   # same environment; serves /metrics and /healthz
 ```
+
+Where each process listens, and its share of the database's connections, is a variable or the flag beside it:
+
+| Variable | Flag | Default | What it sets |
+| --- | --- | --- | --- |
+| `PUBLIC_LISTEN_ADDR` | `serve --public` | `0.0.0.0:8080` | the public session API |
+| `INTERNAL_LISTEN_ADDR` | `serve --internal` | `0.0.0.0:8081` | the merchant API and the metrics; keep it off the internet |
+| `DB_POOL_SIZE` | `serve --pool` | `8` | database connections of one `serve` process |
+| `WORKER_LISTEN_ADDR` | `worker --listen` | `0.0.0.0:8081` | the worker's metrics and health |
 
 Image: `quay.io/meddleware/chain-payments-service` (multi-arch, cosign-signed by this repository's
 `docker-publish.yml`, with SBOMs and provenance). Licence: [0BSD](LICENSE).
@@ -68,6 +77,7 @@ Image: `quay.io/meddleware/chain-payments-service` (multi-arch, cosign-signed by
 ## Development
 
 The tests run against a real PostgreSQL with TLS (`scripts/test-postgres.sh` starts a throwaway one; `DOCKER=podman` works rootless).
+Without `TEST_DATABASE_URL` they are skipped; `REQUIRE_TEST_DATABASE=1` (CI sets it) makes a missing server a failure instead.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the commands and the rules. Every item has a doc comment (`missing_docs` and
 `clippy::missing_docs_in_private_items` are denied in the workspace lints). Migrations are never edited once released: sqlx
 checksums each applied file, comments included.

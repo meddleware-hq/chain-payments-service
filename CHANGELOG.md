@@ -4,6 +4,7 @@
 
 ### Changed
 
+- README: the listen addresses, the pool size and `REQUIRE_TEST_DATABASE` are documented.
 - CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).
 - CI: a release reads the green CI result instead of running CI again; the private-registry mirror job is removed (the private registry is filled on the node).
 
