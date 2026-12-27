@@ -373,7 +373,9 @@ async fn metrics(State(app): State<Shared>) -> Response {
     // The backlog gauges are skipped when the database cannot be read.
     let backlog = app.store.backlog().await.ok();
     let mut body = app.metrics.render(backlog);
-    if let Ok(rows) = app.store.merchant_watch_flags().await {
+    if let Ok(mut rows) = app.store.merchant_watch_flags().await {
+        // Only the merchants of the registry: a replaced merchant keeps its row, which nothing refreshes any more, and reporting it would hold both merchant alerts on for ever.
+        rows.retain(|(merchant, ..)| app.config.registry.methods.iter().any(|m| m.merchant_object == *merchant));
         body.push_str(&crate::metrics::Metrics::render_watch(&rows));
     }
     ([(header::CONTENT_TYPE, "text/plain; version=0.0.4")], body).into_response()

@@ -252,6 +252,21 @@ async fn a_merchant_changed_on_chain_gets_no_quotes() {
     assert!(text.contains("chain_payments_merchant_pending_recipient{merchant=\"0x30b6\"} 0"), "{text}");
 }
 
+/// A merchant that was replaced in the registry keeps its watch row, but the metrics no longer report it.
+#[tokio::test]
+async fn a_replaced_merchant_leaves_the_metrics() {
+    let Some(app) = app().await else { return };
+    // The configured merchant, and one that an earlier configuration watched: its quote key is another service's.
+    let now = time::OffsetDateTime::now_utc();
+    app.store.record_merchant_watch("0x30b6", "0xa1", None, "aa", false, false, false, now).await.unwrap();
+    app.store.record_merchant_watch("0x01d", "0xa1", None, "bb", false, false, true, now).await.unwrap();
+    let request = Request::builder().uri("/metrics").body(Body::empty()).unwrap();
+    let answer = merchant_router(app).oneshot(request).await.unwrap();
+    let text = String::from_utf8(answer.into_body().collect().await.unwrap().to_bytes().to_vec()).unwrap();
+    assert!(text.contains("merchant=\"0x30b6\""), "{text}");
+    assert!(!text.contains("0x01d"), "{text}");
+}
+
 /// A payment no checkout submitted is found from its event.
 #[tokio::test]
 async fn a_payment_no_checkout_submitted_is_found_from_its_event() {

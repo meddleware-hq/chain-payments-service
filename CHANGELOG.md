@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `/metrics` reports only the merchants of the configured registry. A replaced merchant used to stay in the metrics with its last state, which kept the "merchant changed" and "watch is stale" alerts on for ever.
+
 ### Changed
 
 - README: the listen addresses, the pool size and `REQUIRE_TEST_DATABASE` are documented.
